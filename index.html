@@ -100,7 +100,7 @@
     @media (max-width: 700px) {
       .header-inner { padding: 18px 20px; gap: 16px; flex-wrap: wrap; }
       .brand { flex: 1; }
-      .tabs { order: 3; width: 100%; gap: 28px; }
+      .tabs { order: 3; width: 100%; gap: 16px; }
       main { padding: 0 20px; }
       .panel { min-height: auto; padding: 64px 0; }
       h1 { font-size: 42px; }
@@ -121,6 +121,7 @@
         <button class="tab" id="resume-tab" role="tab" aria-selected="false" aria-controls="resume" tabindex="-1">Resume</button>
         <button class="tab" id="game-dev-tab" role="tab" aria-selected="false" aria-controls="game-dev" tabindex="-1">Game Dev</button>
         <button class="tab" id="code-factory-tab" role="tab" aria-selected="false" aria-controls="code-factory" tabindex="-1">Code Factory</button>
+        <button class="tab" id="freelance-tab" role="tab" aria-selected="false" aria-controls="freelance" tabindex="-1">Freelance</button>
       </nav>
       <button class="contact-button" id="contact-button" type="button">Contact <span aria-hidden="true">&rarr;</span></button>
     </div>
@@ -164,6 +165,12 @@
       <p class="eyebrow">Daniel Dixon</p>
       <h1>Code Factory</h1>
       <p class="placeholder">Coming soon.</p>
+    </section>
+    <section class="panel" id="freelance" role="tabpanel" aria-labelledby="freelance-tab" tabindex="0" hidden>
+      <p class="eyebrow">Freelance</p>
+      <h1>Website services</h1>
+      <p class="home-note">Let me know if you want me to make you a website for your business. Just contact me. I can make it quickly, with quality, and at a quid-friendly price.</p>
+      <p class="resume-actions"><button class="contact-button" id="freelance-contact-button" type="button">Contact <span aria-hidden="true">&rarr;</span></button></p>
     </section>
   </main>
   <dialog id="contact-dialog" aria-labelledby="contact-title">
@@ -229,6 +236,10 @@
     }
 
     document.getElementById('contact-button').addEventListener('click', () => {
+      setContactStatus('');
+      contactDialog.showModal();
+    });
+    document.getElementById('freelance-contact-button').addEventListener('click', () => {
       setContactStatus('');
       contactDialog.showModal();
     });
