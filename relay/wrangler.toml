@@ -1,0 +1,8 @@
+name = "daniel-contact-relay"
+main = "worker.js"
+compatibility_date = "2024-12-01"
+
+# Set the bearer key with: npx wrangler secret put WEBHOOK_KEY
+# The key comes from the routine panel in the Grok Bot app. Do not put it here.
+[vars]
+WEBHOOK_URL = "https://api2.cursor.sh/automations/webhook/1eb9695b-b567-520a-83d2-5a9f73208847"
