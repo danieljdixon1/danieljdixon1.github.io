@@ -30,10 +30,9 @@ export default {
     const trap = data.website;
     if (typeof trap === 'string' ? trap.trim() : trap) return json(200, origin);
 
-    const name = text(data.name);
     const contact = text(data.contact);
     const message = text(data.message);
-    if (!name || !contact || !message || message.length > 2000) return json(400, origin);
+    if (!contact || !message || message.length > 2000) return json(400, origin);
     if (!env.WEBHOOK_KEY || !env.WEBHOOK_URL) return json(500, origin);
 
     try {
@@ -44,7 +43,7 @@ export default {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${env.WEBHOOK_KEY}`,
         },
-        body: JSON.stringify({ name, contact, message }),
+        body: JSON.stringify({ contact, message }),
       });
       await upstream.arrayBuffer().catch(() => {});
       return json(upstream.ok ? 200 : 502, origin);

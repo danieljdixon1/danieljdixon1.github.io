@@ -150,9 +150,6 @@
       <button class="close-button" id="close-contact" type="button" aria-label="Close contact" title="Close">&times;</button>
     </div>
     <form class="contact-form" id="contact-form">
-      <label for="contact-from">From
-        <input id="contact-from" name="from" type="text" autocomplete="name" required>
-      </label>
       <label for="contact-details">Contact
         <input id="contact-details" name="contact" type="text" placeholder="Email or phone" required>
       </label>
@@ -212,7 +209,6 @@
     document.getElementById('close-contact').addEventListener('click', () => contactDialog.close());
     document.getElementById('contact-form').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const name = document.getElementById('contact-from').value.trim();
       const contact = document.getElementById('contact-details').value.trim();
       const message = document.getElementById('contact-message').value.trim();
       const website = document.getElementById('contact-website').value;
@@ -235,7 +231,7 @@
         const response = await fetch(CONTACT_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, contact, message, website }),
+          body: JSON.stringify({ contact, message, website }),
         });
         if (!response.ok) throw new Error('failed');
         event.target.reset();
