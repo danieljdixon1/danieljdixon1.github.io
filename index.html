@@ -4,14 +4,115 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daniel Dixon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: sans-serif; text-align: center; margin-top: 15vh; }
-    pre { color: crimson; font-size: 20px; line-height: 1.1; display: inline-block; text-align: left; }
+    :root {
+      color-scheme: light;
+      --ink: #202b28;
+      --muted: #68736e;
+      --paper: #f7f8f3;
+      --green: #245c4b;
+      --coral: #ed6b5b;
+      --line: #dce3d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: 'DM Sans', sans-serif;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+    .site-header { border-bottom: 1px solid var(--line); background: #fff; }
+    .header-inner {
+      max-width: 1200px;
+      min-height: 88px;
+      margin: auto;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+    .brand { margin-right: auto; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; white-space: nowrap; }
+    .brand span { color: var(--coral); }
+    .tabs { display: flex; align-items: center; gap: 30px; }
+    .tab {
+      padding: 8px 0;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .tab[aria-selected="true"] { border-color: var(--green); color: var(--ink); }
+    .contact-button {
+      padding: 12px 20px;
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      background: var(--green);
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .contact-button:hover { background: #19493a; }
+    main { max-width: 1200px; margin: auto; padding: 0 40px; }
+    .panel { min-height: calc(100vh - 89px); padding: 100px 0 80px; }
+    .panel[hidden] { display: none; }
+    .eyebrow { margin: 0 0 24px; color: var(--green); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 78px; line-height: 1.05; }
+    .home-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 0.7fr); align-items: center; gap: 40px; }
+    .home-note { margin: 28px 0 0; color: var(--muted); font-size: 16px; }
+    .heart-wrap { display: grid; min-height: 340px; place-items: center; background: #f5e1d9; }
+    pre { margin: 0; color: #c74742; font-size: 20px; font-weight: 700; line-height: 1.1; text-align: left; }
+    .placeholder { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+    dialog { width: min(440px, calc(100% - 32px)); padding: 32px; border: 0; border-radius: 6px; color: var(--ink); box-shadow: 0 20px 70px #202b2833; }
+    dialog::backdrop { background: #202b2880; }
+    .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    dialog h2 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; }
+    dialog p { margin: 20px 0 0; color: var(--muted); }
+    .close-button { width: 36px; height: 36px; border: 0; background: transparent; color: var(--ink); cursor: pointer; font-size: 26px; line-height: 1; }
+    @media (max-width: 700px) {
+      .header-inner { padding: 18px 20px; gap: 16px; flex-wrap: wrap; }
+      .brand { flex: 1; }
+      .tabs { order: 3; width: 100%; gap: 28px; }
+      main { padding: 0 20px; }
+      .panel { min-height: auto; padding: 64px 0; }
+      h1 { font-size: 42px; }
+      .home-content { grid-template-columns: 1fr; gap: 40px; }
+      .heart-wrap { min-height: 260px; }
+      pre { font-size: 16px; }
+    }
   </style>
 </head>
 <body>
-  <h1>I love my baby Jordan</h1>
-  <pre>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">Daniel Dixon<span>.</span></div>
+      <nav class="tabs" role="tablist" aria-label="Main navigation">
+        <button class="tab" id="home-tab" role="tab" aria-selected="true" aria-controls="home" tabindex="0">Home</button>
+        <button class="tab" id="resume-tab" role="tab" aria-selected="false" aria-controls="resume" tabindex="-1">Resume</button>
+        <button class="tab" id="projects-tab" role="tab" aria-selected="false" aria-controls="projects" tabindex="-1">Projects</button>
+      </nav>
+      <button class="contact-button" id="contact-button" type="button">Contact <span aria-hidden="true">&rarr;</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="panel" id="home" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
+      <div class="home-content">
+        <div>
+          <p class="eyebrow">A little corner of the internet</p>
+          <h1>I love my baby Jordan</h1>
+          <p class="home-note">Made with love, by Daniel.</p>
+        </div>
+        <div class="heart-wrap" aria-label="A heart" role="img"><pre aria-hidden="true">
   *****     *****
  *******   *******
 *******************
@@ -20,6 +121,57 @@
      *********
        *****
          *
-  </pre>
+        </pre></div>
+      </div>
+    </section>
+    <section class="panel" id="resume" role="tabpanel" aria-labelledby="resume-tab" tabindex="0" hidden>
+      <p class="eyebrow">Daniel Dixon</p>
+      <h1>Resume</h1>
+      <p class="placeholder">Coming soon.</p>
+    </section>
+    <section class="panel" id="projects" role="tabpanel" aria-labelledby="projects-tab" tabindex="0" hidden>
+      <p class="eyebrow">Daniel Dixon</p>
+      <h1>Projects</h1>
+      <p class="placeholder">Coming soon.</p>
+    </section>
+  </main>
+  <dialog id="contact-dialog" aria-labelledby="contact-title">
+    <div class="dialog-header">
+      <h2 id="contact-title">Contact</h2>
+      <button class="close-button" id="close-contact" type="button" aria-label="Close contact" title="Close">&times;</button>
+    </div>
+    <p>Contact details coming soon.</p>
+  </dialog>
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+    function selectTab(selectedTab) {
+      tabs.forEach((tab) => {
+        const selected = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        let nextIndex;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        tabs[nextIndex].focus();
+        selectTab(tabs[nextIndex]);
+      });
+    });
+
+    const contactDialog = document.getElementById('contact-dialog');
+    document.getElementById('contact-button').addEventListener('click', () => contactDialog.showModal());
+    document.getElementById('close-contact').addEventListener('click', () => contactDialog.close());
+  </script>
 </body>
 </html>
