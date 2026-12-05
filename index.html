@@ -75,6 +75,8 @@
     pre { margin: 0; color: #c74742; font-size: 20px; font-weight: 700; line-height: 1.1; text-align: left; }
     .placeholder { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
     .resume-actions { margin: 28px 0 0; }
+    .video-preview { width: min(100%, 900px); aspect-ratio: 16 / 9; margin-top: 32px; border: 1px solid var(--line); background: #101010; }
+    .video-preview iframe { display: block; width: 100%; height: 100%; border: 0; }
     .resume-frame { display: block; width: 100%; height: min(1040px, 75vh); min-height: 640px; margin-top: 20px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
     .resume-note { display: none; margin: 16px 0 0; color: var(--muted); }
     .resume-note a { color: var(--green); font-weight: 700; }
@@ -117,7 +119,8 @@
       <nav class="tabs" role="tablist" aria-label="Main navigation">
         <button class="tab" id="home-tab" role="tab" aria-selected="true" aria-controls="home" tabindex="0">Home</button>
         <button class="tab" id="resume-tab" role="tab" aria-selected="false" aria-controls="resume" tabindex="-1">Resume</button>
-        <button class="tab" id="projects-tab" role="tab" aria-selected="false" aria-controls="projects" tabindex="-1">Projects</button>
+        <button class="tab" id="game-dev-tab" role="tab" aria-selected="false" aria-controls="game-dev" tabindex="-1">Game Dev</button>
+        <button class="tab" id="code-factory-tab" role="tab" aria-selected="false" aria-controls="code-factory" tabindex="-1">Code Factory</button>
       </nav>
       <button class="contact-button" id="contact-button" type="button">Contact <span aria-hidden="true">&rarr;</span></button>
     </div>
@@ -149,9 +152,17 @@
       <iframe class="resume-frame" src="resume/Daniel-Dixon-Resume.pdf" title="Daniel Dixon resume"></iframe>
       <p class="resume-note">This browser can’t preview the PDF. <a href="resume/Daniel-Dixon-Resume.pdf">Open the resume</a>.</p>
     </section>
-    <section class="panel" id="projects" role="tabpanel" aria-labelledby="projects-tab" tabindex="0" hidden>
+    <section class="panel" id="game-dev" role="tabpanel" aria-labelledby="game-dev-tab" tabindex="0" hidden>
+      <p class="eyebrow">YouTube Channel</p>
+      <h1>Game Dev</h1>
+      <p class="resume-actions"><a class="contact-button" href="https://www.youtube.com/@mrturnup-h2o" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">&nearr;</span></a></p>
+      <div class="video-preview">
+        <iframe src="https://www.youtube-nocookie.com/embed/d0yVqTWK5rM" title="Game development video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </section>
+    <section class="panel" id="code-factory" role="tabpanel" aria-labelledby="code-factory-tab" tabindex="0" hidden>
       <p class="eyebrow">Daniel Dixon</p>
-      <h1>Projects</h1>
+      <h1>Code Factory</h1>
       <p class="placeholder">Coming soon.</p>
     </section>
   </main>
