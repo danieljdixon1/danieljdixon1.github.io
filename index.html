@@ -26,7 +26,7 @@
       font-family: 'DM Sans', sans-serif;
     }
     button { font: inherit; }
-    button:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+    button:focus-visible, a.contact-button:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
     .site-header { border-bottom: 1px solid var(--line); background: #fff; }
     .header-inner {
       max-width: 1200px;
@@ -63,6 +63,7 @@
       white-space: nowrap;
     }
     .contact-button:hover { background: #19493a; }
+    a.contact-button { display: inline-block; text-decoration: none; }
     main { max-width: 1200px; margin: auto; padding: 0 40px; }
     .panel { min-height: calc(100vh - 89px); padding: 100px 0 80px; }
     .panel[hidden] { display: none; }
@@ -73,6 +74,12 @@
     .heart-wrap { display: grid; min-height: 340px; place-items: center; background: #f5e1d9; }
     pre { margin: 0; color: #c74742; font-size: 20px; font-weight: 700; line-height: 1.1; text-align: left; }
     .placeholder { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+    .resume-actions { margin: 28px 0 0; }
+    .resume-frame { display: block; width: 100%; height: min(1040px, 75vh); min-height: 640px; margin-top: 20px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+    .resume-note { display: none; margin: 16px 0 0; color: var(--muted); }
+    .resume-note a { color: var(--green); font-weight: 700; }
+    .pdf-fallback .resume-frame { display: none; }
+    .pdf-fallback .resume-note { display: block; }
     dialog { width: min(440px, calc(100% - 32px)); padding: 32px; border: 0; border-radius: 6px; color: var(--ink); box-shadow: 0 20px 70px #202b2833; }
     dialog::backdrop { background: #202b2880; }
     .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -95,6 +102,8 @@
       main { padding: 0 20px; }
       .panel { min-height: auto; padding: 64px 0; }
       h1 { font-size: 42px; }
+      .resume-frame { display: none; }
+      .resume-note { display: block; }
       .home-content { grid-template-columns: 1fr; gap: 40px; }
       .heart-wrap { min-height: 260px; }
       pre { font-size: 16px; }
@@ -136,7 +145,9 @@
     <section class="panel" id="resume" role="tabpanel" aria-labelledby="resume-tab" tabindex="0" hidden>
       <p class="eyebrow">Daniel Dixon</p>
       <h1>Resume</h1>
-      <p class="placeholder">Coming soon.</p>
+      <p class="resume-actions"><a class="contact-button" href="resume/Daniel-Dixon-Resume.pdf" download>Download</a></p>
+      <iframe class="resume-frame" src="resume/Daniel-Dixon-Resume.pdf" title="Daniel Dixon resume"></iframe>
+      <p class="resume-note">This browser can’t preview the PDF. <a href="resume/Daniel-Dixon-Resume.pdf">Open the resume</a>.</p>
     </section>
     <section class="panel" id="projects" role="tabpanel" aria-labelledby="projects-tab" tabindex="0" hidden>
       <p class="eyebrow">Daniel Dixon</p>
@@ -166,6 +177,10 @@
   <script>
     // Paste the workers.dev URL printed by `npx wrangler deploy` (see relay/README.md).
     const CONTACT_ENDPOINT = 'https://daniel-contact-relay.danieljdixon1contactrelay.workers.dev';
+
+    const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (iOS) document.documentElement.classList.add('pdf-fallback');
 
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 
